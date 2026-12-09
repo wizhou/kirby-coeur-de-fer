@@ -1,7 +1,7 @@
 name: Lead
 icon: headline
-# wysiwyg: true
-# preview: text
+wysiwyg: true
+preview: text
 fields:
   text:
     label:
