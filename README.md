@@ -2,7 +2,7 @@
 
 Plugin de blocs et de mise en page pour **Kirby 6** conçu pour fonctionner avec le framework LESS **Cœur-de-fer**.
 
-Il fournit des blocs éditoriaux et un champ `layout` configurable qui s'appuient sur les classes, la grille et les conventions typographiques de **Cœur-de-fer**, tout en utilisant directement les aperçus natifs du Panel Kirby.
+Il fournit des blocs éditoriaux et un champ `layout` configurable qui s'appuient sur les classes, la grille, les utilitaires Flexbox et les conventions typographiques de **Cœur-de-fer**, tout en utilisant directement les aperçus natifs du Panel Kirby.
 
 ## Fonctionnalités incluses
 
@@ -24,7 +24,7 @@ Il fournit des blocs éditoriaux et un champ `layout` configurable qui s'appuien
 
 * **Grille dynamique** : génère automatiquement les préréglages de colonnes à partir de l'option `wizhou.coeur-de-fer.layout.columns` (`12` par défaut) et du préfixe `wizhou.coeur-de-fer.layout.prefix` (`col-` par défaut).
 
-* **Paramètres par rangée** : conteneurs séparés `.flow` et `.aperture`, espacement `gap` (`none` à `xl`), contrôle du retour à la ligne responsive (`.row-nowrap-tablet`, `.row-nowrap-mobile`), et choix explicite de la disposition des colonnes sur tablette et mobile (`auto`, `stack` ou répartition par fraction, avec masquage automatique des colonnes d'espacement vides).
+* **Paramètres par rangée** : conteneurs séparés `.flow` et `.aperture`, espacement `gap` (`none` à `xl`), alignement vertical (`.align-items-*`), justification horizontale (`.justify-content-*`), contrôle du retour à la ligne responsive (`.row-nowrap-tablet`, `.row-nowrap-mobile`), et choix explicite de la disposition des colonnes sur tablette et mobile (`auto`, `stack` ou répartition par fraction, avec masquage automatique des colonnes d'espacement vides).
 
 ## Prérequis
 

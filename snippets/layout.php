@@ -32,12 +32,27 @@ $allowedGaps = ['none', 'xs', 'sm', 'md', 'lg', 'xl'];
 $rawGap      = $settings->gap()->or('md')->toString();
 $gapClass    = in_array($rawGap, $allowedGaps, true) ? 'gap-' . $rawGap : 'gap-md';
 
+
 $rowNowrapTablet = $settings->rowNowrapTablet()->toBool();
 $rowNowrapMobile = $settings->rowNowrapMobile()->toBool();
+
+$allowedAlignItems = ['start', 'center', 'end', 'baseline', 'stretch'];
+$rawAlignItems     = $settings->alignItems()->or('default')->toString();
+$alignItemsClass   = in_array($rawAlignItems, $allowedAlignItems, true)
+    ? 'align-items-' . $rawAlignItems
+    : null;
+
+$allowedJustify = ['start', 'center', 'end', 'between', 'around', 'evenly'];
+$rawJustify     = $settings->justifyContent()->or('default')->toString();
+$justifyClass   = in_array($rawJustify, $allowedJustify, true)
+    ? 'justify-content-' . $rawJustify
+    : null;
 
 $rowClasses = array_values(array_filter([
     'row',
     $gapClass,
+    $alignItemsClass,
+    $justifyClass,
     $rowNowrapTablet ? 'row-nowrap-tablet' : null,
     $rowNowrapMobile ? 'row-nowrap-mobile' : null,
 ]));

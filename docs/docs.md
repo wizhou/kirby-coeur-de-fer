@@ -49,7 +49,7 @@ git submodule add https://github.com/wizhou/kirby-coeur-de-fer.git site/plugins/
 
 ### Prérequis côté front-end
 
-Les snippets du plugin émettent des classes CSS issues de **Cœur-de-fer** (`.flow`, `.aperture`, `.section`, `.row`, `.col-*`, `.gap-*`, `.headings-unmarged*`, `.paragraph`, `.figure`, `.list`, `.blockquote-footer`, `.rule`, `.interspace`, `.my-*`, etc.). Assurez-vous que les modules correspondants de Cœur-de-fer sont actifs dans votre feuille LESS principale.
+Les snippets du plugin émettent des classes CSS issues de **Cœur-de-fer** (`.flow`, `.aperture`, `.section`, `.row`, `.col-*`, `.gap-*`, `.align-items-*`, `.justify-content-*`, `.headings-unmarged*`, `.paragraph`, `.figure`, `.list`, `.blockquote-footer`, `.rule`, `.interspace`, `.my-*`, etc.). Assurez-vous que les modules correspondants de Cœur-de-fer sont actifs dans votre feuille LESS principale.
 
 ### Configuration globale (`site/config/config.php`)
 
@@ -111,8 +111,6 @@ fields:
       - quote
       - customBlock
 ```
-
-*(Note : dans `index.php`, la liste par défaut `fieldsets` de `fields/layout` déclare encore `lead` si vous n'avez pas encore remplacé l'entrée par `paragraph`.)*
 
 ### Rendu de `fields/layout` dans un template PHP
 
@@ -278,6 +276,8 @@ Chaque rangée créée avec `fields/layout` propose dans le Panel des prérégla
 | **`flow`** | Toggle | `true` | Enveloppe `.row` dans un conteneur avec `.flow` (largeur max centrée) |
 | **`aperture`** | Toggle | `true` | Ajoute `.aperture` (marges latérales internes) au conteneur |
 | **`gap`** | Select | `md` | Ajoute `.gap-{none\|xs\|sm\|md\|lg\|xl}` sur `.row` |
+| **`alignItems`** | Select | `default` | Ajoute `.align-items-{start\|center\|end\|baseline\|stretch}` sur `.row` |
+| **`justifyContent`** | Select | `default` | Ajoute `.justify-content-{start\|center\|end\|between\|around\|evenly}` sur `.row` |
 | **`rowNowrapTablet`** | Toggle | `false` | Ajoute `.row-nowrap-tablet` sur `.row` |
 | **`rowNowrapMobile`** | Toggle | `false` | Ajoute `.row-nowrap-mobile` sur `.row` |
 | **`tabletLayout`** | Select | `auto` | `auto` (aucune surcharge), `stack` (`.tablet-col-{total}` + `.hide-tablet` sur colonnes vides) ou répartition explicite (ex. `6/12` → `.tablet-col-6`) |

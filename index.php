@@ -173,9 +173,44 @@ Kirby::plugin('wizhou/kirby-coeur-de-fer', [
                             'width'   => '1/2',
                             'options' => $buildBreakpointLayoutOptions($cols, 'Mobile', 'Mobile'),
                         ],
-                    ],
-                ],
+                        'alignItems' => [
+                            'label'   => [
+                                'fr' => 'Alignement vertical (.align-items-*)',
+                                'en' => 'Vertical alignment (.align-items-*)',
+                            ],
+                            'type'    => 'select',
+                            'default' => 'default',
+                            'width'   => '1/2',
+                            'options' => [
+                                'default'  => 'Par défaut',
+                                'start'    => 'Haut (align-items-start)',
+                                'center'   => 'Centré (align-items-center)',
+                                'end'      => 'Bas (align-items-end)',
+                                'baseline' => 'Ligne de base (align-items-baseline)',
+                                'stretch'  => 'Étiré (align-items-stretch)',
+                            ],
+                        ],
+                        'justifyContent' => [
+                            'label'   => [
+                                'fr' => 'Justification horizontale (.justify-content-*)',
+                                'en' => 'Horizontal justification (.justify-content-*)',
+                            ],
+                            'type'    => 'select',
+                            'default' => 'default',
+                            'width'   => '1/2',
+                            'options' => [
+                                'default' => 'Par défaut',
+                                'start'   => 'Début (justify-content-start)',
+                                'center'  => 'Centré (justify-content-center)',
+                                'end'     => 'Fin (justify-content-end)',
+                                'between' => 'Espace entre (justify-content-between)',
+                                'around'  => 'Espace autour (justify-content-around)',
+                                'evenly'  => 'Espace égal (justify-content-evenly)',
+                            ]
+                        ]
+                    ]
+                ]
             ];
-        },
-    ],
+        }
+    ]
 ]);
