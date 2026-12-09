@@ -1,16 +1,18 @@
 {
-	"name": "wizhou/kirby-coeur-de-fer",
-	"description": "A collection of blocks which work with coeur-de-fer.",
-	"license": "MIT",
-	"type": "kirby-plugin",
-	"version": "1.0.5",
-	"authors": [
-		{
-			"name": "Wizhou / Romain Goetz",
-			"email": "wizard@romaingoetz.fr"
-		}
-	],
-	"require": {
-		"getkirby/composer-installer": "^1.1"
-	}
+  "name": "wizhou/kirby-coeur-de-fer",
+  "description": "A collection of blocks and fields working with Cœur-de-fer for Kirby CMS.",
+  "license": "MIT",
+  "type": "kirby-plugin",
+  "version": "2.0.1",
+  "authors": [
+    {
+      "name": "Wizhou / Romain Goetz",
+      "email": "wizard@romaingoetz.fr"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "getkirby/cms": "^6.0",
+    "getkirby/composer-installer": "^1.1"
+  }
 }

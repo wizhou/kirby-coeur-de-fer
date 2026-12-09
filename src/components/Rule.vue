@@ -1,25 +1,35 @@
 <template>
-  <div>
-    <span>{{ content.selecttype }}</span>
-    <div :class="content.selecttype"></div>
+  <div class="k-block-rule">
+    <span class="k-block-rule__label">{{ labelText }}</span>
+    <div :class="spacingType"></div>
   </div>
 </template>
 
 <script>
 export default {
-
-  mounted: function () {
-    console.log(this.content);
+  computed: {
+    spacingType() {
+      return this.content.selectType || this.content.selecttype || 'rule';
+    },
+    labelText() {
+      const direction = this.content.marginDirection || this.content.margindirection || 'my';
+      const size = this.content.marginSize || this.content.marginsize || 'default';
+      return size !== 'default'
+        ? `${this.spacingType} (${direction}-${size})`
+        : this.spacingType;
+    }
   }
 };
 </script>
 
 <style lang="less" scoped>
-
-span {
+.k-block-rule__label {
+  display: inline-block;
+  margin-bottom: 0.25rem;
   font-style: italic;
   color: grey;
 }
+
 .interspace {
   margin: 0 0 2rem;
 }

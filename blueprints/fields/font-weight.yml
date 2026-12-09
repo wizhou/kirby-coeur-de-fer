@@ -1,0 +1,67 @@
+type: select
+label:
+  fr: Graisse
+  en: Weight
+default: "normal"
+empty: false
+options:
+  - value: normal
+    text:
+      fr: Normal (normal)
+      en: Normal
+  - value: bold
+    text:
+      fr: Gras (bold)
+      en: Bold
+  - value: bolder
+    text:
+      fr: Plus gras (bolder)
+      en: Bolder
+  - value: lighter
+    text:
+      fr: Plus fin (lighter)
+      en: Lighter
+  - value: "100"
+    text:
+      fr: 100 — Thin
+      en: 100 — Thin
+  - value: "200"
+    text:
+      fr: 200 — Extra Light
+      en: 200 — Extra Light
+  - value: "300"
+    text:
+      fr: 300 — Light
+      en: 300 — Light
+  - value: "400"
+    text:
+      fr: 400 — Regular
+      en: 400 — Regular
+  - value: "500"
+    text:
+      fr: 500 — Medium
+      en: 500 — Medium
+  - value: "600"
+    text:
+      fr: 600 — Semi Bold
+      en: 600 — Semi Bold
+  - value: "700"
+    text:
+      fr: 700 — Bold
+      en: 700 — Bold
+  - value: "800"
+    text:
+      fr: 800 — Extra Bold
+      en: 800 — Extra Bold
+  - value: "900"
+    text:
+      fr: 900 — Black
+      en: 900 — Black
+  - value: initial
+    text:
+      fr: Initial (initial)
+      en: Initial
+  - value: inherit
+    text:
+      fr: Hérité (inherit)
+      en: Inherit

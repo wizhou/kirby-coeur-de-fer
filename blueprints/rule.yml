@@ -1,45 +1,76 @@
-icon: dots
-name:
-  fr: Espacement
-  en: Spacing
+name: Spacing
+icon: divider
 fields:
   selectType:
-    label:
-      en: Spacing type
-      fr: Type d'espacement
-    type: radio
+    type: toggles
     default: rule
-    help:
-      en: >
-        Choose if spacing is a line or a blank space.
-      fr: >
-        Choisir si l'espacement est une ligne de séparation ou un espace blanc.
+    label:
+      en: Type
+      fr: Type
     options:
-      rule:
-        fr: Ligne de séparation
-        en: Line
-      interspace:
-        fr: Espace blanc
-        en: Blank Space
+      - value: rule
+        text:
+          en: Rule
+          fr: Ligne
+      - value: interspace
+        text:
+          en: Blank space
+          fr: Espace blanc
 
-  info-rule:
-    type: info
-    label: false
-    text:
-      fr: >
-        Une ligne qui sépare deux éléments. Similaire à un `<hr>`. Utilisez cet espacement pour différencier deux parties distinctes de la page.
-      en: >
-        A line separating two element. Similar to a `<hr>`, use this spaceing to differenciate two distinct page sections.
-    when:
-      selectType: rule
+  marginDirection:
+    label:
+      en: Margin direction
+      fr: Direction des marges
+    type: toggles
+    default: my
+    width: 1/2
+    options:
+      - value: my
+        text:
+          en: Top & bottom
+          fr: Haut & bas
+      - value: mt
+        text:
+          en: Top
+          fr: Haut
+      - value: mb
+        text:
+          en: Bottom
+          fr: Bas
 
-  info_interspace:
-    type: info
-    label: false
-    text:
-      fr: >
-        Un espace blanc sépare deux éléments. Utilisez cet espacement pour aérer la page et laisser respirer la composition.
-      en: >
-        A blank space separating two element. Use this element to give space and make the composition breathe.
-    when:
-      selectType: interspace
+  marginSize:
+    label:
+      en: Margin size
+      fr: Taille des marges
+    type: select
+    default: default
+    width: 1/2
+    options:
+      - value: default
+        text:
+          en: Default (CSS)
+          fr: Par défaut (CSS)
+      - value: none
+        text:
+          en: None (none)
+          fr: Aucune (none)
+      - value: xs
+        text:
+          en: Extra small (xs)
+          fr: Très petite (xs)
+      - value: sm
+        text:
+          en: Small (sm)
+          fr: Petite (sm)
+      - value: md
+        text:
+          en: Medium (md)
+          fr: Moyenne (md)
+      - value: lg
+        text:
+          en: Large (lg)
+          fr: Grande (lg)
+      - value: xl
+        text:
+          en: Extra large (xl)
+          fr: Très grande (xl)
