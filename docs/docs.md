@@ -1,8 +1,8 @@
 # Documentation — Plugin `wizhou/kirby-coeur-de-fer` (v2.1.0)
 
-Le plugin **Kirby Cœur-de-fer** fait le pont entre l'éditeur de blocs de **Kirby 6** et les conventions typographiques et structurelles du framework LESS **Cœur-de-fer**.
+Le plugin **`wizhou/kirby-coeur-de-fer`** fait le pont entre l'éditeur de blocs et de mise en page de **Kirby 6** et les conventions typographiques, structurelles et responsives du framework LESS **Cœur-de-fer**.
 
-Il fournit trois blocs prêts à l'emploi (`heading`, `lead`, `rule`) accompagnés de leurs aperçus dans le Panel (compilés pour Vue 3) et de snippets PHP propres qui génèrent les classes attendues par Cœur-de-fer côté front-end.
+Il fournit six blocs éditoriaux (`heading`, `lead`, `rule`, `figure`, `list`, `quote`) ainsi qu'un champ de mise en page dynamique (`fields/layout`) qui génèrent directement le balisage sémantique et les classes utilitaires de Cœur-de-fer côté front-end, tout en conservant les aperçus natifs ou WYSIWYG dans le Panel.
 
 ---
 
@@ -14,6 +14,9 @@ kirby-coeur-de-fer/
 │   ├── heading.yml          # Bloc de titre enrichi
 │   ├── lead.yml             # Bloc de paragraphe / texte mis en avant (WYSIWYG)
 │   ├── rule.yml             # Bloc de séparation ou d'espacement
+│   ├── figure.yml           # Bloc média sémantique (<figure class="figure">)
+│   ├── list.yml             # Bloc de liste ordonnée ou non ordonnée
+│   ├── quote.yml            # Bloc de citation (<blockquote> + .blockquote-footer)
 │   └── fields/              # Champs internes réutilisés par les blocs du plugin
 │       ├── font-weight.yml
 │       ├── margins.yml
@@ -22,24 +25,61 @@ kirby-coeur-de-fer/
 ├── snippets/
 │   ├── heading.php          # Rendu HTML de blocks/heading
 │   ├── lead.php             # Rendu HTML de blocks/lead
-│   └── rule.php             # Rendu HTML de blocks/rule
+│   ├── rule.php             # Rendu HTML de blocks/rule
+│   ├── figure.php           # Rendu HTML de blocks/figure
+│   ├── list.php             # Rendu HTML de blocks/list
+│   ├── quote.php            # Rendu HTML de blocks/quote
+│   └── layout.php           # Rendu HTML de field/layout
 ├── src/
 │   ├── index.js             # Enregistrement des composants Panel
 │   └── components/
 │       ├── Lead.vue         # Aperçu WYSIWYG dans le Panel
 │       └── Rule.vue         # Aperçu visuel de la ligne / de l'espacement
-├── index.php                # Point d'entrée Kirby (snippets et blueprints)
+├── index.php                # Point d'entrée Kirby (options, snippets, blueprints et fields/layout)
 ├── index.js                 # Bundle Panel compilé (Vue 3)
 └── index.css                # Styles Panel compilés
 ```
 
 ---
 
-## 2. Installation et intégration dans Kirby 6
+## 2. Installation et configuration
 
-### Activation dans un blueprint de page
+### Installation
 
-Ajoutez les blocs souhaités dans la liste `fieldsets` de votre champ `blocks` (ou dans un champ `layout`) :
+```bash
+# Via Composer
+composer require wizhou/kirby-coeur-de-fer
+
+# Ou via Git submodule
+git submodule add https://github.com/wizhou/kirby-coeur-de-fer.git site/plugins/kirby-coeur-de-fer
+```
+
+### Prérequis côté front-end
+
+Les snippets du plugin émettent des classes CSS issues de **Cœur-de-fer** (`.flow`, `.aperture`, `.section`, `.row`, `.col-*`, `.gap-*`, `.headings-unmarged*`, `.paragraph`, `.figure`, `.list`, `.blockquote-footer`, `.rule`, `.interspace`, `.my-*`, etc.). Assurez-vous que les modules correspondants de Cœur-de-fer sont actifs dans votre feuille LESS principale.
+
+### Configuration globale (`site/config/config.php`)
+
+Le champ `fields/layout` s'adapte automatiquement au nombre de colonnes et au préfixe définis dans votre configuration **Cœur-de-fer** (`@layout[columns-total]` et `@layout[columns-name]`) :
+
+```php
+<?php
+
+return [
+    'wizhou.coeur-de-fer.layout' => [
+        'columns' => 12,     // Base de la grille (12 par défaut)
+        'prefix'  => 'col-', // Préfixe des classes de colonnes ('col-' par défaut)
+    ],
+];
+```
+
+Si vous configurez `'columns' => 8`, les préréglages de colonnes dans le Panel ainsi que les dispositions responsive tablette/mobile sont calculés automatiquement sur une base de 8 colonnes.
+
+---
+
+## 3. Intégration dans Kirby 6
+
+### Activation dans un champ `blocks`
 
 ```yaml
 fields:
@@ -50,21 +90,53 @@ fields:
       - heading
       - lead
       - rule
+      - figure
+      - list
+      - quote
 ```
 
-### Prérequis côté front-end
+### Activation du champ `fields/layout`
 
-Les snippets du plugin émettent des classes CSS issues de **Cœur-de-fer** (`.paragraph`, `.lead`, `.canon`, `.headings-unmarged*`, `.rule`, `.interspace`, `.my-*`, `.mt-*`, `.mb-*`). Assurez-vous que les modules correspondants (`typography/`, `layout/shell.less`, `utilities/spacing.less`) sont actifs dans votre feuille LESS principale.
+```yaml
+fields:
+  layout:
+    extends: fields/layout
+```
+
+Pour ajouter un bloc spécifique à votre site (par exemple un bloc personnalisé), surchargez simplement `fieldsets` :
+
+```yaml
+fields:
+  layout:
+    extends: fields/layout
+    fieldsets:
+      - heading
+      - lead
+      - rule
+      - figure
+      - list
+      - quote
+      - customBlock
+```
+
+### Rendu de `fields/layout` dans un template PHP
+
+```php
+<?php foreach ($page->layout()->toLayouts() as $layout): ?>
+  <?= snippet('field/layout', ['layout' => $layout]) ?>
+<?php endforeach ?>
+```
+
+*(Vous pouvez également surcharger ponctuellement `$sectionClass`, `$columns` ou `$prefix` lors de l'appel au snippet : `snippet('field/layout', ['layout' => $layout, 'sectionClass' => 'section bg-alt'])`.)*
 
 ---
 
-## 3. Catalogue des blocs
+## 4. Catalogue des blocs
 
-### 3.1. Bloc `heading` — Titres enrichis
+### 4.1. Bloc `heading` (`blocks/heading`) — Titres enrichis
 
-Extension du bloc de titre Kirby permettant de contrôler le niveau sémantique, les marges verticales, l'alignement et la casse directement depuis le Panel.
+Extension du bloc de titre Kirby permettant de contrôler le niveau sémantique, les marges verticales, l'alignement et la casse depuis le Panel.
 
-#### Options du Panel
 * **Niveau (`level`)** : `h1`, `h2` *(défaut)*, `h3`, `h4`, `h5`, `h6`.
 * **Texte (`text`)** : champ `writer` inline.
 * **Marges (`margins`)** :
@@ -75,8 +147,7 @@ Extension du bloc de titre Kirby permettant de contrôler le niveau sémantique,
 * **Alignement (`text_align`)** : `left` *(défaut)*, `center`, `right`, `justify`.
 * **Transformation (`text_transform`)** : `unset` *(défaut)*, `uppercase`, `lowercase`, `capitalize`.
 
-#### Rendu HTML généré (`snippets/heading.php`)
-Les styles inline (`text-align`, `text-transform`) ne sont émis que lorsqu'ils diffèrent de la valeur par défaut :
+#### Exemple de rendu HTML (`snippets/heading.php`)
 
 ```html
 <h2 class="headings-unmarged-bottom" style="text-align: center">
@@ -86,26 +157,25 @@ Les styles inline (`text-align`, `text-transform`) ne sont émis que lorsqu'ils 
 
 ---
 
-### 3.2. Bloc `lead` — Paragraphes et textes mis en avant
+### 4.2. Bloc `lead` (`blocks/lead`) — Paragraphes et textes mis en avant
 
-Bloc de texte riche (`writer`) doté d'un aperçu WYSIWYG interactif dans le Panel (`wysiwyg: true`, `preview: text`) et d'un contrôle précis sur l'échelle typographique et la graisse.
+Bloc de texte riche (`writer`) doté d'un aperçu WYSIWYG interactif dans le Panel (`wysiwyg: true`, `preview: text`) et d'un contrôle sur l'échelle typographique et la graisse.
 
-#### Options du Panel
 * **Texte (`text`)** : champ `writer` inline avec support des marques typographiques.
 * **Taille du texte (`size`)** : s'appuie sur les variantes de `@paragraph-sizes` dans Cœur-de-fer :
-  * `canon` (exposant `+4` — très grand titre/accroche)
-  * `parangon` (exposant `+3`)
-  * `headline` (exposant `+2`)
-  * `lead` *(défaut, exposant `+1`)*
-  * `cicero` (exposant `0` — taille de corps de base)
-  * `small-print` (exposant `-1`)
-  * `pearl` (exposant `-2`)
+  * `canon` (`+4`)
+  * `parangon` (`+3`)
+  * `headline` (`+2`)
+  * `lead` *(défaut, `+1`)*
+  * `cicero` (`0` — taille de corps de base)
+  * `small-print` (`-1`)
+  * `pearl` (`-2`)
 * **Alignement (`text_align`)** : `left` *(défaut)*, `center`, `right`, `justify`.
 * **Transformation (`text_transform`)** : `unset` *(défaut)*, `uppercase`, `lowercase`, `capitalize`.
 * **Graisse (`font_weight`)** : `normal` *(défaut)*, `bold`, `bolder`, `lighter`, `100` à `900`, `initial`, `inherit`.
 * **Attributs HTML (`id`, `class`)** : champs libres optionnels pour cibler le bloc en CSS ou via une ancre.
 
-#### Rendu HTML généré (`snippets/lead.php`)
+#### Exemple de rendu HTML (`snippets/lead.php`)
 
 ```html
 <div id="intro" class="paragraph parangon custom-class" style="font-weight: 600">
@@ -115,11 +185,10 @@ Bloc de texte riche (`writer`) doté d'un aperçu WYSIWYG interactif dans le Pan
 
 ---
 
-### 3.3. Bloc `rule` — Séparateurs et espacements verticaux
+### 4.3. Bloc `rule` (`blocks/rule`) — Séparateurs et espacements verticaux
 
 Bloc utilitaire permettant d'insérer soit une ligne horizontale sémantique, soit un espacement vertical vide, avec la possibilité d'appliquer les classes d'espacement de **Cœur-de-fer**.
 
-#### Options du Panel
 * **Type (`selectType`)** :
   * `rule` *(défaut)* : ligne de séparation (`<hr class="rule">`).
   * `interspace` : espace blanc (`<div class="interspace" aria-hidden="true"></div>`).
@@ -131,21 +200,109 @@ Bloc utilitaire permettant d'insérer soit une ligne horizontale sémantique, so
   * `default` *(défaut)* : n'ajoute aucune classe utilitaire (conserve la marge CSS native de `.rule` ou `.interspace`).
   * `none`, `xs`, `sm`, `md`, `lg`, `xl` : ajoute la classe utilitaire correspondante (ex. `my-xl`, `mt-md`, `mb-none`).
 
-#### Rendu HTML généré (`snippets/rule.php`)
+#### Exemple de rendu HTML (`snippets/rule.php`)
 
 ```html
-<!-- Ligne avec marge basse moyenne -->
 <hr class="rule mb-md">
 
-<!-- Espace blanc avec marges haute et basse très grandes -->
 <div class="interspace my-xl" aria-hidden="true"></div>
 ```
 
 ---
 
-## 4. Personnalisation et surcharge des rendus
+### 4.4. Bloc `figure` (`blocks/figure`) — Médias et légendes
 
-Comme tout plugin Kirby, chaque snippet de bloc peut être surchargé au niveau du projet sans modifier le plugin :
+Bloc média sémantique s'appuyant sur le composant `.figure` de **Cœur-de-fer**.
 
-* Créez un fichier dans `site/snippets/blocks/lead.php` (ou `heading.php`, `rule.php`) pour remplacer le rendu HTML par défaut sur un site spécifique.
-* Pour modifier l'aperçu du Panel (`src/components/Lead.vue`, `src/components/Rule.vue`), exécutez `npm install` puis `npm run build` à la racine du plugin afin de régénérer `index.js` et `index.css` via `kirbyup`.
+* **Image et métadonnées** : sélection de fichier (`image`), texte alternatif (`alt` avec repli sur le champ `alt` du fichier), légende (`caption`) et lien optionnel (`link`).
+* **Variante (`figureVariant`)** :
+  * `default` *(défaut)* : style standard (`.figure`).
+  * `rounded` : angles arrondis (`.figure-rounded`).
+  * `fixed` : hauteur/ratio fixe avec image et légende positionnées (`.figure-fixed`).
+* **Marges (`figureMarged`)** : `true` *(défaut)* — ajoute `.figure-marged`.
+
+#### Exemple de rendu HTML (`snippets/figure.php`)
+
+```html
+<figure class="figure figure-rounded figure-marged">
+  <img src="/media/pages/studio/atelier.jpg" alt="Vue de l'atelier" class="img" width="1600" height="1067">
+  <figcaption class="figcaption">L'atelier au printemps.</figcaption>
+</figure>
+```
+
+---
+
+### 4.5. Bloc `list` (`blocks/list`) — Listes ordonnées et non ordonnées
+
+Bloc de liste utilisant le champ natif `type: list` et l'aperçu natif du Panel (`preview: list`), enrichi des utilitaires de liste de **Cœur-de-fer**.
+
+* **Type de liste (`listType`)** : `ul` *(défaut, Unordered)* ou `ol` *(Ordered)*.
+* **Style de liste (`listStyle`)** :
+  * `default` *(défaut)* : style de liste par défaut (`.list`).
+  * `unstyled` : supprime les puces ou numéros (`.list-unstyled`).
+  * `inline` : affiche les éléments en ligne (`.list-inline`) et ajoute `.list-inline-item` sur chaque `<li>`.
+* **Sans retrait (`noPadding`)** : `false` *(défaut)* — ajoute `.list-no-padding` lorsqu'il est activé.
+
+#### Exemple de rendu HTML (`snippets/list.php`)
+
+```html
+<ul class="list list-inline list-no-padding">
+  <li class="list-inline-item">Édition</li>
+  <li class="list-inline-item">Design graphique</li>
+  <li class="list-inline-item">Développement web</li>
+</ul>
+```
+
+---
+
+### 4.6. Bloc `quote` (`blocks/quote`) — Citations
+
+Bloc de citation sémantique utilisant les champs `writer` inline et l'aperçu natif du Panel (`preview: quote`).
+
+* **Texte et source** : `text` (citation) et `citation` (auteur ou référence).
+* **Taille (`quoteSize`)** : `lead` *(défaut)*, `cicero`, `headline`.
+* **Alignement (`textAlign`)** : `left` *(défaut)*, `center`, `right`, `justify` (émet `.text-left`, `.text-center`, `.text-right`, `.text-justify`).
+
+#### Exemple de rendu HTML (`snippets/quote.php`)
+
+```html
+<blockquote class="lead text-left">
+  Cœur-de-fer agit comme une sous-couche : il pose les proportions sans enfermer le design.
+  <footer class="blockquote-footer">Notes d'architecture</footer>
+</blockquote>
+```
+
+---
+
+## 5. Référence du champ `fields/layout`
+
+Chaque rangée créée avec `fields/layout` propose dans le Panel des préréglages de colonnes calculés automatiquement selon `wizhou.coeur-de-fer.layout.columns` (par exemple `2/12 × 6`, `3/12 × 4`, `4/12 × 3`, `6/12 × 2`, `12/12`, ainsi que les compositions centrées `3/12, 6/12, 3/12`, `2/12, 8/12, 2/12`, `1/12, 10/12, 1/12`), accompagnés des réglages suivants dans le tiroir **Paramètres** :
+
+| Paramètre | Type | Défaut | Effet sur le HTML généré (`snippets/layout.php`) |
+| :--- | :--- | :--- | :--- |
+| **`flow`** | Toggle | `true` | Enveloppe `.row` dans un conteneur avec `.flow` (largeur max centrée) |
+| **`aperture`** | Toggle | `true` | Ajoute `.aperture` (marges latérales internes) au conteneur |
+| **`gap`** | Select | `md` | Ajoute `.gap-{none\|xs\|sm\|md\|lg\|xl}` sur `.row` |
+| **`rowNowrapTablet`** | Toggle | `false` | Ajoute `.row-nowrap-tablet` sur `.row` |
+| **`rowNowrapMobile`** | Toggle | `false` | Ajoute `.row-nowrap-mobile` sur `.row` |
+| **`tabletLayout`** | Select | `auto` | `auto` (aucune surcharge), `stack` (`.tablet-col-{total}` + `.hide-tablet` sur colonnes vides) ou répartition explicite (ex. `6/12` → `.tablet-col-6`) |
+| **`mobileLayout`** | Select | `stack` | `auto` (aucune surcharge), `stack` (`.mobile-col-{total}` + `.hide-mobile` sur colonnes vides) ou répartition explicite (ex. `6/12` → `.mobile-col-6`) |
+
+---
+
+## 6. Personnalisation et développement
+
+### Surcharge des rendus côté projet
+
+Chaque snippet du plugin peut être surchargé dans votre projet sans modifier le plugin en créant le fichier correspondant dans `site/snippets/` :
+* `site/snippets/blocks/heading.php`, `lead.php`, `rule.php`, `figure.php`, `list.php`, `quote.php`
+* `site/snippets/field/layout.php`
+
+### Compilation des composants Panel
+
+Pour modifier les composants Vue 3 du Panel (`src/index.js`, `src/components/Lead.vue`, `src/components/Rule.vue`), exécutez à la racine du plugin :
+
+```bash
+npm install
+npm run build
+```

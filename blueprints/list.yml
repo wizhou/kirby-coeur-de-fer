@@ -1,0 +1,48 @@
+name: field.blocks.list.name
+icon: list-bullet
+wysiwyg: true
+preview: list
+fields:
+  text:
+    label: field.blocks.list.name
+    type: list
+  listStyle:
+    label:
+      en: List style
+      fr: Style de liste
+    type: toggles
+    default: default
+    options:
+      default:
+        en: Default
+        fr: Par défaut
+      unstyled:
+        en: Unstyled (.list-unstyled)
+        fr: Sans puces / numéros (.list-unstyled)
+      inline:
+        en: Inline (.list-inline)
+        fr: En ligne (.list-inline)
+
+  noPadding:
+    label:
+      en: Remove padding (.list-no-padding)
+      fr: Sans retrait latéral (.list-no-padding)
+    type: toggle
+    default: false
+    text:
+      - Non
+      - Oui
+
+  listType:
+    label:
+      en: List element
+      fr: Type de liste
+    type: toggles
+    default: ul
+    width: 1/2
+    options:
+      - value: ul
+        text: "Unordered"
+      - value: ol
+        text: "Ordered"
+

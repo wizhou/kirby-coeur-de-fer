@@ -1,0 +1,39 @@
+name: field.blocks.quote.name
+icon: quote
+wysiwyg: true
+preview: quote
+fields:
+  text:
+    label: field.blocks.quote.text.label
+    placeholder: field.blocks.quote.text.placeholder
+    type: writer
+    inline: true
+    icon: quote
+  citation:
+    label: field.blocks.quote.citation.label
+    placeholder: field.blocks.quote.citation.placeholder
+    type: writer
+    inline: true
+    icon: user
+
+  textAlign:
+    extends: fields/text-align
+    width: 1/2
+
+  quoteSize:
+    label:
+      en: Quote size
+      fr: Taille de citation
+    type: select
+    default: lead
+    width: 1/2
+    options:
+      lead:
+        en: Lead
+        fr: Chapô (lead)
+      cicero:
+        en: Cicero (base)
+        fr: Cicero (base)
+      headline:
+        en: Headline
+        fr: Accroche (headline)

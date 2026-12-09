@@ -1,0 +1,20 @@
+extends: blocks/image
+name: Figure
+icon: image
+fields:
+  figureVariant:
+    label: Style de figure (.figure)
+    type: select
+    default: default
+    options:
+      default: Standard (.figure)
+      rounded: Arrondie (.figure-rounded)
+      fixed: Hauteur / ratio fixe (.figure-fixed)
+
+  figureMarged:
+    label: Marges de figure (.figure-marged)
+    type: toggle
+    default: true
+    text:
+      - Non
+      - Oui
