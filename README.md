@@ -1,57 +1,59 @@
-# Kirby Pluginkit: Example plugin for Kirby
+# Kirby Cœur-de-fer (`wizhou/kirby-coeur-de-fer`)
 
-> Variant "Basic setup"
+Plugin de blocs et de champs pour **Kirby 6** conçu pour fonctionner avec le framework LESS **Cœur-de-fer**.
 
-This is a collection of blocks which work with [coeur-de-fer](https://wizhou.github.io/coeur-de-fer/) framework.
+Il fournit des blocs éditoriaux et des champs réutilisables qui s'appuient sur les classes et conventions typographiques / de mise en page de Cœur-de-fer, tout en offrant un aperçu dans le Panel.
 
-The blocks are :
-- **Rule block**: A simple spacing block.
-- **Lead block**: A block to use text on different size and scales.
-- **Heading block**: A extension of the kirby heading block which takes the coeur-de-fer `.headings`class.
+---
 
-`coeur-de-fer` is a tool written in `{less}` intended to concieve customized CSS Frameworks. To learn more, you can read it's [documentation](https://wizhou.github.io/coeur-de-fer/docs/introduction).
+## Blocs et champs inclus
 
+* **Bloc `heading`** : extension du bloc de titre avec choix du niveau (`h1` à `h6`), texte inline (`writer`), marges (`fields/margins`), alignement (`fields/text-align`) et transformation du texte (`fields/text-transform`).
+* **Bloc `lead`** : bloc de texte riche (`writer`) avec aperçu WYSIWYG dans le Panel, échelle de tailles (`canon`, `parangon`, `headline`, `lead`, `cicero`, `small-print`, `pearl`), alignement, transformation du texte, graisse (`fields/font-weight`), ainsi que des champs optionnels `id` et `class`.
+* **Bloc `rule`** : bloc d'espacement permettant de choisir entre une ligne de séparation (`rule`) et un espace blanc (`interspace`).
+* **Champs réutilisables (`blueprints/fields/`)** : `margins`, `text-align`, `text-transform` et `font-weight`.
+
+---
+
+## Prérequis
+
+* **Kirby 6** et un environnement PHP compatible.
+* Une intégration de **Cœur-de-fer** côté front-end pour les classes et styles appliqués par les snippets[cite: 19].
+* **Node.js** et **npm** uniquement si vous compilez vous-même les assets du Panel via `kirbyup`[cite: 19].
+
+---
 
 ## Installation
 
-For the blocks to work, you'll need a working copy of `coeur-de-fer` on your project. Follow the [installation instructions](https://wizhou.github.io/coeur-de-fer/docs/introduction).
+### Via Composer
 
-### Download
-
-Download and copy this repository to `/site/plugins/kirby-coeur-de-fer`.
-
-### Git submodule
-
-``` shell
-git submodule add https://github.com/wizhou/kirby-coeur-de-fer.git site/plugins/kirby-coeur-de-fer
-```
-
-### Composer
-
-``` shell
+```bash
 composer require wizhou/kirby-coeur-de-fer
-```
+```[cite: 19]
 
-## Setup
+### Via Git submodule
 
-*Additional instructions on how to configure the plugin (e.g. blueprint setup, config options, etc.)*
+```bash
+git submodule add [https://github.com/wizhou/kirby-coeur-de-fer.git](https://github.com/wizhou/kirby-coeur-de-fer.git) site/plugins/kirby-coeur-de-fer
+```[cite: 19]
 
-## Options
+### Téléchargement manuel
 
-*Document the options and APIs that this plugin offers*
+Téléchargez l'archive du dépôt et placez-la dans `site/plugins/kirby-coeur-de-fer`[cite: 19].
 
-## Development
+---
 
-*Add instructions on how to help working on the plugin (e.g. npm setup, Composer dev dependencies, etc.)*
+## Utilisation
 
-## License
+Une fois le plugin installé, les blocs `heading`, `lead` et `rule` sont disponibles dans vos champs `blocks` Kirby, et les champs `fields/margins`, `fields/text-align`, `fields/text-transform` et `fields/font-weight` peuvent être référencés dans vos blueprints.
 
-MIT
+Exemple dans un blueprint de page ou de layout :
 
-## Road Map
-
-- Show centering and text transformation in the wysiwyg
-
-## Credits
-
-- [Wizhou / Romain Goetz](https://github.com/wizhou)
+```yaml
+fields:
+  blocks:
+    type: blocks
+    fieldsets:
+      - heading
+      - lead
+      - rule

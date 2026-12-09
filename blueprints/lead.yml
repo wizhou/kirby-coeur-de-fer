@@ -1,5 +1,7 @@
 name: Lead
 icon: headline
+# wysiwyg: true
+# preview: text
 fields:
   text:
     label:
@@ -9,39 +11,41 @@ fields:
     size: medium
 
   size:
-    type: select
+    type: toggles
+    max: 1
     default: lead
     label:
       en: Text size
       fr: Taille du texte
     help:
-      en: >
-        Choose a text size
-      fr: >
-        Choissisez une taille de texte
+      en: Choose a text size
+      fr: Choisissez une taille de texte
     options:
       canon:
-        fr: Canon (Titre)
-        en: Canon (Title)
+        fr: Canon
+        en: Canon
+      parangon:
+        fr: Parangon
+        en: Parangon
       headline:
-        fr: Headline (Très grand)
-        en: Headline (Very large)
+        fr: Headline
+        en: Headline
       lead:
-        fr: Lead (Grand)
-        en: Lead (Large)
+        fr: Lead
+        en: Lead
       cicero:
-        fr: Cicero (Normal)
-        en: Cicero (Normal)
+        fr: Cicero
+        en: Cicero
       small-print:
-        fr: Small Print (Petit)
-        en: Small Print (Small)
+        fr: Small Print
+        en: Small Print
       pearl:
-        fr: Pearl (Très petit)
-        en: Pearl (Very small)
+        fr: Pearl
+        en: Pearl
 
   text_align: fields/text-align
-
   text_transform: fields/text-transform
+  font_weight: fields/font-weight
 
   id:
     type: text

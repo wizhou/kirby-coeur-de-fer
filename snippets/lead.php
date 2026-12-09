@@ -1,14 +1,31 @@
 <?php
-$size = $block->size()->or('lead');
-$class = $block->class();
+
+/** @var \Kirby\Cms\Block $block */
+
+$size = $block->size()->or('lead')->toString();
+$customClass = $block->class();
 $id = $block->id();
-$textAlign = $block->text_align()->or('left');
-$textTransform = $block->text_transform()->or('unset');
+
+$textAlign = $block->text_align()->or('left')->toString();
+$textTransform = $block->text_transform()->or('unset')->toString();
+$fontWeight  = $block->font_weight()->or('normal')->value();
+
+$styles = [];
+if ($textAlign !== 'left') {
+    $styles[] = 'text-align: ' . $textAlign;
+}
+if ($textTransform !== 'unset') {
+    $styles[] = 'text-transform: ' . $textTransform;
+}
+
+if ($fontWeight !== 'normal') {
+    $styles[] = 'font-weight: ' . $fontWeight;
+}
 ?>
-<div
-  class="headword <?= $size; ?> <?= $class; ?>"
-  <?= Html::attr(['id' => $id], null, ' ') ?>
-  style="text-align: <?= $textAlign; ?>; text-transform: <?= $textTransform; ?>"
->
-  <?= $block->text()->kirbytextinline(); ?>
+<div<?= attr([
+    'id'    => $id !== '' ? $id : null,
+    'class' => ['paragraph', $size, $customClass, $fontWeight],
+    'style' => $styles !== [] ? implode('; ', $styles) : null,
+], ' ') ?>>
+  <?= $block->text()->kirbytextinline() ?>
 </div>
