@@ -86,7 +86,7 @@ Kirby::plugin('wizhou/kirby-coeur-de-fer', [
                 'layouts'   => array_values(array_unique($layouts)),
                 'fieldsets' => [
                     'heading',
-                    'lead',
+                    'paragraph',
                     'rule',
                     'text',
                     'figure',
