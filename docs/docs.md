@@ -1,8 +1,8 @@
-# Documentation — Plugin `wizhou/kirby-coeur-de-fer` (v2.1.0)
+# Documentation — Plugin `wizhou/kirby-coeur-de-fer` (v2.2.0)
 
 Le plugin **`wizhou/kirby-coeur-de-fer`** fait le pont entre l'éditeur de blocs et de mise en page de **Kirby 6** et les conventions typographiques, structurelles et responsives du framework LESS **Cœur-de-fer**.
 
-Il fournit six blocs éditoriaux (`heading`, `lead`, `rule`, `figure`, `list`, `quote`) ainsi qu'un champ de mise en page dynamique (`fields/layout`) qui génèrent directement le balisage sémantique et les classes utilitaires de Cœur-de-fer côté front-end, tout en conservant les aperçus natifs ou WYSIWYG dans le Panel.
+Il fournit six blocs éditoriaux (`heading`, `paragraph`, `rule`, `figure`, `list`, `quote`) ainsi qu'un champ de mise en page dynamique (`fields/layout`) qui génèrent directement le balisage sémantique et les classes utilitaires de Cœur-de-fer côté front-end, en s'appuyant sur les aperçus natifs du Panel Kirby sans surcharge Vue personnalisée.
 
 ---
 
@@ -12,7 +12,7 @@ Il fournit six blocs éditoriaux (`heading`, `lead`, `rule`, `figure`, `list`, `
 kirby-coeur-de-fer/
 ├── blueprints/
 │   ├── heading.yml          # Bloc de titre enrichi
-│   ├── lead.yml             # Bloc de paragraphe / texte mis en avant (WYSIWYG)
+│   ├── paragraph.yml        # Bloc de paragraphe / texte mis en avant (aperçu natif)
 │   ├── rule.yml             # Bloc de séparation ou d'espacement
 │   ├── figure.yml           # Bloc média sémantique (<figure class="figure">)
 │   ├── list.yml             # Bloc de liste ordonnée ou non ordonnée
@@ -24,20 +24,13 @@ kirby-coeur-de-fer/
 │       └── text-transform.yml
 ├── snippets/
 │   ├── heading.php          # Rendu HTML de blocks/heading
-│   ├── lead.php             # Rendu HTML de blocks/lead
+│   ├── paragraph.php        # Rendu HTML de blocks/paragraph
 │   ├── rule.php             # Rendu HTML de blocks/rule
 │   ├── figure.php           # Rendu HTML de blocks/figure
 │   ├── list.php             # Rendu HTML de blocks/list
 │   ├── quote.php            # Rendu HTML de blocks/quote
 │   └── layout.php           # Rendu HTML de field/layout
-├── src/
-│   ├── index.js             # Enregistrement des composants Panel
-│   └── components/
-│       ├── Lead.vue         # Aperçu WYSIWYG dans le Panel
-│       └── Rule.vue         # Aperçu visuel de la ligne / de l'espacement
-├── index.php                # Point d'entrée Kirby (options, snippets, blueprints et fields/layout)
-├── index.js                 # Bundle Panel compilé (Vue 3)
-└── index.css                # Styles Panel compilés
+└── index.php                # Point d'entrée Kirby (options, snippets, blueprints et fields/layout)
 ```
 
 ---
@@ -88,7 +81,7 @@ fields:
     type: blocks
     fieldsets:
       - heading
-      - lead
+      - paragraph
       - rule
       - figure
       - list
@@ -111,13 +104,15 @@ fields:
     extends: fields/layout
     fieldsets:
       - heading
-      - lead
+      - paragraph
       - rule
       - figure
       - list
       - quote
       - customBlock
 ```
+
+*(Note : dans `index.php`, la liste par défaut `fieldsets` de `fields/layout` déclare encore `lead` si vous n'avez pas encore remplacé l'entrée par `paragraph`.)*
 
 ### Rendu de `fields/layout` dans un template PHP
 
@@ -157,11 +152,11 @@ Extension du bloc de titre Kirby permettant de contrôler le niveau sémantique,
 
 ---
 
-### 4.2. Bloc `lead` (`blocks/lead`) — Paragraphes et textes mis en avant
+### 4.2. Bloc `paragraph` (`blocks/paragraph`) — Paragraphes et textes mis en avant
 
-Bloc de texte riche (`writer`) doté d'un aperçu WYSIWYG interactif dans le Panel (`wysiwyg: true`, `preview: text`) et d'un contrôle sur l'échelle typographique et la graisse.
+Bloc de texte riche (`writer`) utilisant l'aperçu natif de Kirby (`wysiwyg: true`, `preview: text`) et offrant un contrôle complet sur l'échelle typographique et la graisse de **Cœur-de-fer**.
 
-* **Texte (`text`)** : champ `writer` inline avec support des marques typographiques.
+* **Texte (`text`)** : champ `writer` avec édition directe dans le Panel.
 * **Taille du texte (`size`)** : s'appuie sur les variantes de `@paragraph-sizes` dans Cœur-de-fer :
   * `canon` (`+4`)
   * `parangon` (`+3`)
@@ -175,10 +170,10 @@ Bloc de texte riche (`writer`) doté d'un aperçu WYSIWYG interactif dans le Pan
 * **Graisse (`font_weight`)** : `normal` *(défaut)*, `bold`, `bolder`, `lighter`, `100` à `900`, `initial`, `inherit`.
 * **Attributs HTML (`id`, `class`)** : champs libres optionnels pour cibler le bloc en CSS ou via une ancre.
 
-#### Exemple de rendu HTML (`snippets/lead.php`)
+#### Exemple de rendu HTML (`snippets/paragraph.php`)
 
 ```html
-<div id="intro" class="paragraph parangon custom-class" style="font-weight: 600">
+<div id="intro" class="paragraph parangon custom-class 600" style="font-weight: 600">
   Un texte d'introduction mis en valeur selon l'échelle modulaire.
 </div>
 ```
@@ -290,19 +285,8 @@ Chaque rangée créée avec `fields/layout` propose dans le Panel des prérégla
 
 ---
 
-## 6. Personnalisation et développement
-
-### Surcharge des rendus côté projet
+## 6. Personnalisation
 
 Chaque snippet du plugin peut être surchargé dans votre projet sans modifier le plugin en créant le fichier correspondant dans `site/snippets/` :
-* `site/snippets/blocks/heading.php`, `lead.php`, `rule.php`, `figure.php`, `list.php`, `quote.php`
+* `site/snippets/blocks/heading.php`, `paragraph.php`, `rule.php`, `figure.php`, `list.php`, `quote.php`
 * `site/snippets/field/layout.php`
-
-### Compilation des composants Panel
-
-Pour modifier les composants Vue 3 du Panel (`src/index.js`, `src/components/Lead.vue`, `src/components/Rule.vue`), exécutez à la racine du plugin :
-
-```bash
-npm install
-npm run build
-```

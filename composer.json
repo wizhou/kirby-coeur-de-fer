@@ -3,7 +3,7 @@
   "description": "A collection of blocks and fields working with Cœur-de-fer for Kirby CMS.",
   "license": "MIT",
   "type": "kirby-plugin",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "authors": [
     {
       "name": "Wizhou / Romain Goetz",
