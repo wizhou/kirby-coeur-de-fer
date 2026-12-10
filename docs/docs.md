@@ -1,4 +1,4 @@
-# Documentation — Plugin `wizhou/kirby-coeur-de-fer` (v2.2.0)
+# Documentation — Plugin `wizhou/kirby-coeur-de-fer` (v2.3.1)
 
 Le plugin **`wizhou/kirby-coeur-de-fer`** fait le pont entre l'éditeur de blocs et de mise en page de **Kirby 6** et les conventions typographiques, structurelles et responsives du framework LESS **Cœur-de-fer**.
 
@@ -205,9 +205,12 @@ Bloc utilitaire permettant d'insérer soit une ligne horizontale sémantique, so
 
 ### 4.4. Bloc `figure` (`blocks/figure`) — Médias et légendes
 
-Bloc média sémantique s'appuyant sur le composant `.figure` de **Cœur-de-fer**.
+Bloc média sémantique s'appuyant sur le composant `.figure` de **Cœur-de-fer**, avec prise en charge des paramètres natifs de ratio et de recadrage du bloc image Kirby.
 
 * **Image et métadonnées** : sélection de fichier (`image`), texte alternatif (`alt` avec repli sur le champ `alt` du fichier), légende (`caption`) et lien optionnel (`link`).
+* **Ratio et recadrage (`ratio`, `crop`)** :
+  * `ratio` (`auto` par défaut) : transmis sur l'attribut `data-ratio` de `<figure>`.
+  * `crop` (`booléen`) : transmis sur `data-crop` ; lorsqu'il est activé (`true`), applique `style="aspect-ratio: 4/3;"` sur `<img>` (combiné à `object-fit: cover` de `.figure`).
 * **Variante (`figureVariant`)** :
   * `default` *(défaut)* : style standard (`.figure`).
   * `rounded` : angles arrondis (`.figure-rounded`).
@@ -217,8 +220,8 @@ Bloc média sémantique s'appuyant sur le composant `.figure` de **Cœur-de-fer*
 #### Exemple de rendu HTML (`snippets/figure.php`)
 
 ```html
-<figure class="figure figure-rounded figure-marged">
-  <img src="/media/pages/studio/atelier.jpg" alt="Vue de l'atelier" class="img" width="1600" height="1067">
+<figure class="figure figure-rounded figure-marged" data-ratio="4/3" data-crop>
+  <img src="/media/pages/studio/atelier.jpg" style="aspect-ratio: 4/3;" alt="Vue de l'atelier" class="img" width="1600" height="1067">
   <figcaption class="figcaption">L'atelier au printemps.</figcaption>
 </figure>
 ```

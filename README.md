@@ -14,7 +14,7 @@ Il fournit des blocs éditoriaux et un champ `layout` configurable qui s'appuien
 
 * **Bloc `rule`** : bloc d'espacement permettant de choisir entre une ligne de séparation (`<hr class="rule">`) et un espace blanc (`<div class="interspace">`), avec contrôle optionnel des marges (`my-*`, `mt-*`, `mb-*` selon l'échelle `none` à `xl` de Cœur-de-fer).
 
-* **Bloc `figure`** : bloc média sémantique (`<figure class="figure">` et `<figcaption class="figcaption">`) avec support des variantes `.figure-rounded`, `.figure-fixed` et `.figure-marged`.
+* **Bloc `figure`** : bloc média sémantique (`<figure class="figure">` et `<figcaption class="figcaption">`) avec support du ratio (`data-ratio`), du recadrage (`data-crop` / `aspect-ratio: 4/3`), ainsi que des variantes `.figure-rounded`, `.figure-fixed` et `.figure-marged`.
 
 * **Bloc `list`** : bloc de liste ordonnée (`<ol>`) ou non ordonnée (`<ul>`) avec aperçu natif dans le Panel, variantes `.list-unstyled`, `.list-inline` (`.list-inline-item`) et `.list-no-padding`.
 

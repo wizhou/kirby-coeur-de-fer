@@ -6,12 +6,14 @@ declare(strict_types=1);
 /** @var \Kirby\Cms\Page $page */
 /** @var \Kirby\Cms\Site $site */
 
-$image   = $block->image()->toFile();
-$alt     = $block->alt()->isNotEmpty()
+$image = $block->image()->toFile();
+$alt = $block->alt()->isNotEmpty()
     ? $block->alt()->toString()
     : ($image?->alt()->toString() ?? '');
 $caption = $block->caption();
-$link    = $block->link()->toString();
+$link = $block->link()->toString();
+$ratio = $block->ratio()->or('auto')->toString();
+$crop = $block->crop()->isTrue();
 
 $variant = $block->figureVariant()->or('default')->toString();
 $marged  = $block->figureMarged()->isNotEmpty()
@@ -29,17 +31,21 @@ if ($marged) {
 }
 ?>
 <?php if ($image): ?>
-  <figure<?= attr(['class' => $figureClasses], ' ') ?>>
+  <figure<?= attr([
+    'class' => $figureClasses,
+    'data-ratio' => $ratio,
+    'data-crop' => $crop
+    ], ' ') ?>>
     <?php if ($link !== ''): ?>
       <a href="<?= esc($link, 'attr') ?>" class="link-unbordered">
     <?php endif ?>
-
     <img
-      src="<?= esc($image->url(), 'attr') ?>"
-      alt="<?= esc($alt, 'attr') ?>"
-      class="img"
-      <?php if ($image->width()): ?>width="<?= $image->width() ?>"<?php endif ?>
-      <?php if ($image->height()): ?>height="<?= $image->height() ?>"<?php endif ?>
+        src="<?= esc($image->url(), 'attr') ?>"
+        <?php if ($crop): ?><?= attr(['style' => 'aspect-ratio: 4/3;']); ?><?php endif ?>
+        <?php if ($alt): ?>alt="<?= esc($alt, 'attr') ?>"<?php endif ?>
+        class="img"
+        <?php if ($image->width()): ?>width="<?= $image->width() ?>"<?php endif ?>
+        <?php if ($image->height()): ?>height="<?= $image->height() ?>"<?php endif ?>
     >
 
     <?php if ($link !== ''): ?>
