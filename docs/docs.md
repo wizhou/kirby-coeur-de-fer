@@ -1,8 +1,8 @@
-# Documentation — Plugin `wizhou/kirby-coeur-de-fer` (v2.3.1)
+# Documentation — Plugin `wizhou/kirby-coeur-de-fer` (v2.3.2)
 
 Le plugin **`wizhou/kirby-coeur-de-fer`** fait le pont entre l'éditeur de blocs et de mise en page de **Kirby 6** et les conventions typographiques, structurelles et responsives du framework LESS **Cœur-de-fer**.
 
-Il fournit six blocs éditoriaux (`heading`, `paragraph`, `rule`, `figure`, `list`, `quote`) ainsi qu'un champ de mise en page dynamique (`fields/layout`) qui génèrent directement le balisage sémantique et les classes utilitaires de Cœur-de-fer côté front-end, en s'appuyant sur les aperçus natifs du Panel Kirby sans surcharge Vue personnalisée.
+Il fournit sept blocs éditoriaux (`heading`, `paragraph`, `buttons`, `rule`, `figure`, `list`, `quote`) ainsi qu'un champ de mise en page dynamique (`fields/layout`) qui génèrent directement le balisage sémantique et les classes utilitaires de Cœur-de-fer côté front-end, en s'appuyant sur les aperçus natifs du Panel Kirby sans surcharge Vue personnalisée.
 
 ---
 
@@ -13,6 +13,7 @@ kirby-coeur-de-fer/
 ├── blueprints/
 │   ├── heading.yml          # Bloc de titre enrichi
 │   ├── paragraph.yml        # Bloc de paragraphe / texte mis en avant (aperçu natif)
+│   ├── buttons.yml          # Bloc de groupe de boutons (.button) via structure + link
 │   ├── rule.yml             # Bloc de séparation ou d'espacement
 │   ├── figure.yml           # Bloc média sémantique (<figure class="figure">)
 │   ├── list.yml             # Bloc de liste ordonnée ou non ordonnée
@@ -25,6 +26,7 @@ kirby-coeur-de-fer/
 ├── snippets/
 │   ├── heading.php          # Rendu HTML de blocks/heading
 │   ├── paragraph.php        # Rendu HTML de blocks/paragraph
+│   ├── buttons.php          # Rendu HTML de blocks/buttons
 │   ├── rule.php             # Rendu HTML de blocks/rule
 │   ├── figure.php           # Rendu HTML de blocks/figure
 │   ├── list.php             # Rendu HTML de blocks/list
@@ -49,7 +51,7 @@ git submodule add https://github.com/wizhou/kirby-coeur-de-fer.git site/plugins/
 
 ### Prérequis côté front-end
 
-Les snippets du plugin émettent des classes CSS issues de **Cœur-de-fer** (`.flow`, `.aperture`, `.section`, `.row`, `.col-*`, `.gap-*`, `.align-items-*`, `.justify-content-*`, `.headings-unmarged*`, `.paragraph`, `.figure`, `.list`, `.blockquote-footer`, `.rule`, `.interspace`, `.my-*`, etc.). Assurez-vous que les modules correspondants de Cœur-de-fer sont actifs dans votre feuille LESS principale.
+Les snippets du plugin émettent des classes CSS issues de **Cœur-de-fer** (`.flow`, `.aperture`, `.section`, `.row`, `.col-*`, `.gap-*`, `.align-items-*`, `.justify-content-*`, `.headings-unmarged*`, `.paragraph`, `.button`, `.figure`, `.list`, `.blockquote-footer`, `.rule`, `.interspace`, `.my-*`, etc.). Assurez-vous que les modules correspondants de Cœur-de-fer sont actifs dans votre feuille LESS principale.
 
 ### Configuration globale (`site/config/config.php`)
 
@@ -82,6 +84,7 @@ fields:
     fieldsets:
       - heading
       - paragraph
+      - buttons
       - rule
       - figure
       - list
@@ -105,6 +108,7 @@ fields:
     fieldsets:
       - heading
       - paragraph
+      - buttons
       - rule
       - figure
       - list
@@ -178,7 +182,36 @@ Bloc de texte riche (`writer`) utilisant l'aperçu natif de Kirby (`wysiwyg: tru
 
 ---
 
-### 4.3. Bloc `rule` (`blocks/rule`) — Séparateurs et espacements verticaux
+### 4.3. Bloc `buttons` (`blocks/buttons`) — Groupe de boutons
+
+Bloc basé sur un champ `structure` (`buttons`) permettant de composer un ou plusieurs boutons à partir du champ natif `link` de Kirby, tout en réutilisant la classe `.button` et l'échelle typographique de **Cœur-de-fer**.
+
+* **Boutons (`buttons`, champ `structure`)** :
+  * `link` *(requis, type `link`)* : page interne, fichier, URL externe, adresse e-mail ou téléphone résolus via `$item->link()->toUrl()`.
+  * `label` *(optionnel)* : libellé affiché dans le bouton (repli sur l'URL résolue si vide).
+  * `size` : `canon`, `parangon`, `headline`, `lead`, `cicero` *(défaut)*, `small-print`, `pearl` — applique la classe d'échelle correspondante pour proportionner le bouton en `em`.
+  * `cssClass` : classes CSS supplémentaires séparées par un espace (ex. `button-mint uppercase`).
+  * `fullWidth` (`false` par défaut) : ajoute `.button-block` pour étirer le bouton sur toute la largeur.
+* **Alignement horizontal (`align`)** : `left` *(défaut)*, `center`, `right` — émet `.justify-content-start`, `.justify-content-center` ou `.justify-content-end` sur le conteneur `.block-buttons.flex.flex-wrap`.
+* **Espacement (`gap`)** : `none`, `xs`, `sm` *(défaut)*, `md`, `lg` — émet `.gap-*`.
+* **Liens externes** : ajoute automatiquement `target="_blank" rel="noopener noreferrer"` lorsque l'URL HTTP(S) pointe en dehors de `$site->url()`.
+
+#### Exemple de rendu HTML (`snippets/buttons.php`)
+
+```html
+<div class="block-buttons flex flex-wrap align-items-center justify-content-center gap-sm my-md">
+  <a href="https://gargarismes.minuit-collectif.com/workshops" class="button button-unmarged lead">
+    Découvrir
+  </a>
+  <a href="https://gargarismes.minuit-collectif.com/contact" class="button button-unmarged lead button-mint">
+    Contact
+  </a>
+</div>
+```
+
+---
+
+### 4.4. Bloc `rule` (`blocks/rule`) — Séparateurs et espacements verticaux
 
 Bloc utilitaire permettant d'insérer soit une ligne horizontale sémantique, soit un espacement vertical vide, avec la possibilité d'appliquer les classes d'espacement de **Cœur-de-fer**.
 
@@ -203,7 +236,7 @@ Bloc utilitaire permettant d'insérer soit une ligne horizontale sémantique, so
 
 ---
 
-### 4.4. Bloc `figure` (`blocks/figure`) — Médias et légendes
+### 4.5. Bloc `figure` (`blocks/figure`) — Médias et légendes
 
 Bloc média sémantique s'appuyant sur le composant `.figure` de **Cœur-de-fer**, avec prise en charge des paramètres natifs de ratio et de recadrage du bloc image Kirby.
 
@@ -228,7 +261,7 @@ Bloc média sémantique s'appuyant sur le composant `.figure` de **Cœur-de-fer*
 
 ---
 
-### 4.5. Bloc `list` (`blocks/list`) — Listes ordonnées et non ordonnées
+### 4.6. Bloc `list` (`blocks/list`) — Listes ordonnées et non ordonnées
 
 Bloc de liste utilisant le champ natif `type: list` et l'aperçu natif du Panel (`preview: list`), enrichi des utilitaires de liste de **Cœur-de-fer**.
 
@@ -251,7 +284,7 @@ Bloc de liste utilisant le champ natif `type: list` et l'aperçu natif du Panel 
 
 ---
 
-### 4.6. Bloc `quote` (`blocks/quote`) — Citations
+### 4.7. Bloc `quote` (`blocks/quote`) — Citations
 
 Bloc de citation sémantique utilisant les champs `writer` inline et l'aperçu natif du Panel (`preview: quote`).
 
@@ -291,5 +324,5 @@ Chaque rangée créée avec `fields/layout` propose dans le Panel des prérégla
 ## 6. Personnalisation
 
 Chaque snippet du plugin peut être surchargé dans votre projet sans modifier le plugin en créant le fichier correspondant dans `site/snippets/` :
-* `site/snippets/blocks/heading.php`, `paragraph.php`, `rule.php`, `figure.php`, `list.php`, `quote.php`
+* `site/snippets/blocks/heading.php`, `paragraph.php`, `buttons.php`, `rule.php`, `figure.php`, `list.php`, `quote.php`
 * `site/snippets/field/layout.php`

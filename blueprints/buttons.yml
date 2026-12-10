@@ -1,0 +1,66 @@
+name: Boutons
+icon: url
+fields:
+  buttons:
+    label: Boutons
+    type: structure
+    required: true
+    help: Ajoutez un ou plusieurs boutons.
+    fields:
+      link:
+        label: Lien
+        type: link
+        required: true
+        help: Page, fichier, URL externe, e-mail ou téléphone.
+
+      label:
+        label: Texte du bouton (optionnel)
+        type: text
+        help: S'il est laissé vide, l'URL sera utilisée par défaut.
+
+      size:
+        label: Taille
+        type: select
+        default: cicero
+        width: 1/2
+        options:
+          canon: Canon
+          parangon: Parangon
+          headline: Headline
+          lead: Lead
+          cicero: Cicero
+          small-print: Small Print
+          pearl: Pearl
+
+      cssClass:
+        label: Classes CSS supplémentaires
+        type: text
+        width: 1/2
+        placeholder: ex. button-mint uppercase
+        help: Une ou plusieurs classes séparées par un espace.
+
+      fullWidth:
+        label: Pleine largeur
+        type: toggle
+        default: false
+
+  align:
+    label: Alignement horizontal
+    type: toggles
+    max: 1
+    default: left
+    options:
+      left: Gauche
+      center: Centré
+      right: Droite
+
+  gap:
+    label: Espacement entre les boutons
+    type: select
+    default: sm
+    options:
+      none: Aucun
+      xs: XS
+      sm: S
+      md: M
+      lg: L

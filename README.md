@@ -1,36 +1,25 @@
 # Kirby Cœur-de-fer (`wizhou/kirby-coeur-de-fer`)
 
-Plugin de blocs et de mise en page pour **Kirby 6** conçu pour fonctionner avec le framework LESS **Cœur-de-fer**.
+Plugin de blocs et de mise en page pour **Kirby 6** reliant l'éditeur du Panel aux conventions structurelles, typographiques et responsives du framework LESS **Cœur-de-fer**.
 
-Il fournit des blocs éditoriaux et un champ `layout` configurable qui s'appuient sur les classes, la grille, les utilitaires Flexbox et les conventions typographiques de **Cœur-de-fer**, tout en utilisant directement les aperçus natifs du Panel Kirby.
+---
 
-## Fonctionnalités incluses
+## Fonctionnalités
 
-### Blocs éditoriaux
+* **Blocs éditoriaux alignés sur Cœur-de-fer** :
+  * **`heading`** : titres `h1`–`h6` avec contrôle des marges (`.headings-unmarged*`), de l'alignement et de la casse.
+  * **`paragraph`** : paragraphes et textes mis en avant suivant l'échelle `@paragraph-sizes` (`canon`, `parangon`, `headline`, `lead`, `cicero`, `small-print`, `pearl`) et la graisse.
+  * **`buttons`** : groupe de boutons basé sur un champ `structure` et le champ natif `link` de Kirby, avec taille typographique, classes CSS personnalisées, alignement et espacement `.gap-*`.
+  * **`rule`** : séparateur horizontal (`.rule`) ou espacement vertical (`.interspace`) avec classes `.my-*` / `.mt-*` / `.mb-*`.
+  * **`figure`** : médias sémantiques (`.figure`, `.figure-rounded`, `.figure-fixed`, `.figure-marged`) avec prise en charge de `ratio`, `crop` et légende.
+  * **`list`** : listes `ul` / `ol` avec styles `.list-unstyled`, `.list-inline` et `.list-no-padding`.
+  * **`quote`** : citations `<blockquote>` avec source `.blockquote-footer`, taille et alignement.
+* **Champ de mise en page dynamique (`fields/layout`)** :
+  * Préréglages de colonnes calculés automatiquement selon `wizhou.coeur-de-fer.layout.columns` (`12` par défaut).
+  * Réglages par rangée : `.flow`, `.aperture`, `.gap-*`, `.align-items-*`, `.justify-content-*`, `.row-nowrap-tablet`, `.row-nowrap-mobile` et dispositions responsives (`tabletLayout`, `mobileLayout`).
+* **100 % natif Kirby 6** : utilise les aperçus natifs du Panel sans dépendance ni build Vue personnalisé.
 
-* **Bloc `heading`** : extension du bloc de titre avec choix du niveau (`h1` à `h6`), texte inline (`writer`), marges (`.headings-unmarged*`), alignement et transformation du texte.
-
-* **Bloc `paragraph`** : bloc de texte riche (`writer`) avec aperçu natif dans le Panel, échelle de tailles (`canon`, `parangon`, `headline`, `lead`, `cicero`, `small-print`, `pearl`), alignement, transformation du texte, graisse (`font-weight`), ainsi que des champs optionnels `id` et `class`.
-
-* **Bloc `rule`** : bloc d'espacement permettant de choisir entre une ligne de séparation (`<hr class="rule">`) et un espace blanc (`<div class="interspace">`), avec contrôle optionnel des marges (`my-*`, `mt-*`, `mb-*` selon l'échelle `none` à `xl` de Cœur-de-fer).
-
-* **Bloc `figure`** : bloc média sémantique (`<figure class="figure">` et `<figcaption class="figcaption">`) avec support du ratio (`data-ratio`), du recadrage (`data-crop` / `aspect-ratio: 4/3`), ainsi que des variantes `.figure-rounded`, `.figure-fixed` et `.figure-marged`.
-
-* **Bloc `list`** : bloc de liste ordonnée (`<ol>`) ou non ordonnée (`<ul>`) avec aperçu natif dans le Panel, variantes `.list-unstyled`, `.list-inline` (`.list-inline-item`) et `.list-no-padding`.
-
-* **Bloc `quote`** : bloc de citation (`<blockquote>` et `<footer class="blockquote-footer">`) avec aperçu natif dans le Panel, choix de taille (`lead`, `cicero`, `headline`) et alignement.
-
-### Champ de mise en page (`fields/layout`)
-
-* **Grille dynamique** : génère automatiquement les préréglages de colonnes à partir de l'option `wizhou.coeur-de-fer.layout.columns` (`12` par défaut) et du préfixe `wizhou.coeur-de-fer.layout.prefix` (`col-` par défaut).
-
-* **Paramètres par rangée** : conteneurs séparés `.flow` et `.aperture`, espacement `gap` (`none` à `xl`), alignement vertical (`.align-items-*`), justification horizontale (`.justify-content-*`), contrôle du retour à la ligne responsive (`.row-nowrap-tablet`, `.row-nowrap-mobile`), et choix explicite de la disposition des colonnes sur tablette et mobile (`auto`, `stack` ou répartition par fraction, avec masquage automatique des colonnes d'espacement vides).
-
-## Prérequis
-
-* **Kirby 6** et un environnement PHP 8.2+.
-
-* Une intégration de **Cœur-de-fer** (`@wizhou/coeur-de-fer` v2+) côté front-end pour les classes et styles appliqués par les snippets.
+---
 
 ## Installation
 
@@ -40,17 +29,34 @@ Il fournit des blocs éditoriaux et un champ `layout` configurable qui s'appuien
 composer require wizhou/kirby-coeur-de-fer
 ```
 
-### Via Git submodule
+### Via Git Submodule
 
 ```bash
 git submodule add https://github.com/wizhou/kirby-coeur-de-fer.git site/plugins/kirby-coeur-de-fer
 ```
 
-### Téléchargement manuel
+---
 
-Téléchargez l'archive du dépôt et placez-la dans `site/plugins/kirby-coeur-de-fer`.
+## Démarrage rapide
 
-## Configuration optionnelle (`site/config/config.php`)
+### 1. Blueprint (`site/blueprints/pages/default.yml`)
+
+```yaml
+title: Page
+fields:
+  layout:
+    extends: fields/layout
+```
+
+### 2. Template (`site/templates/default.php`)
+
+```php
+<?php foreach ($page->layout()->toLayouts() as $layout): ?>
+  <?= snippet('field/layout', ['layout' => $layout]) ?>
+<?php endforeach ?>
+```
+
+### 3. Options (`site/config/config.php`)
 
 ```php
 <?php
@@ -63,47 +69,8 @@ return [
 ];
 ```
 
-## Utilisation
+---
 
-### Dans un champ `blocks`
+## Documentation
 
-```yaml
-fields:
-  blocks:
-    type: blocks
-    fieldsets:
-      - heading
-      - paragraph
-      - rule
-      - figure
-      - list
-      - quote
-```
-
-### Dans un champ `layout`
-
-```yaml
-fields:
-  layout:
-    extends: fields/layout
-```
-
-Et dans votre template PHP :
-
-```php
-<?php foreach ($page->layout()->toLayouts() as $layout): ?>
-  <?= snippet('field/layout', ['layout' => $layout]) ?>
-<?php endforeach ?>
-```
-
-## Documentation détaillée
-
-Consultez le guide complet des blocs, paramètres et exemples de rendu dans [`docs/plugin.md`](docs/plugin.md).
-
-## Licence
-
-MIT
-
-## Crédits
-
-* [Wizhou / Romain Goetz](https://github.com/wizhou)
+Consultez la documentation complète des blocs, options et exemples d'intégration dans [`docs/plugin.md`](docs/plugin.md), ainsi que l'historique des versions dans [`CHANGELOG.md`](CHANGELOG.md).

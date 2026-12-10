@@ -41,6 +41,7 @@ Kirby::plugin('wizhou/kirby-coeur-de-fer', [
         'blocks/figure' => __DIR__ . '/snippets/figure.php',
         'blocks/list' => __DIR__ . '/snippets/list.php',
         'blocks/quote' => __DIR__ . '/snippets/quote.php',
+        'blocks/buttons' => __DIR__ . '/snippets/buttons.php',
         'field/layout' => __DIR__ . '/snippets/layout.php',
     ],
     'blueprints' => [
@@ -50,6 +51,7 @@ Kirby::plugin('wizhou/kirby-coeur-de-fer', [
         'blocks/figure' => __DIR__ . '/blueprints/figure.yml',
         'blocks/list' => __DIR__ . '/blueprints/list.yml',
         'blocks/quote' => __DIR__ . '/blueprints/quote.yml',
+        'blocks/buttons' => __DIR__ . '/blueprints/buttons.yml',
         'fields/margins' => __DIR__ . '/blueprints/fields/margins.yml',
         'fields/text-align' => __DIR__ . '/blueprints/fields/text-align.yml',
         'fields/text-transform' => __DIR__ . '/blueprints/fields/text-transform.yml',
@@ -93,7 +95,7 @@ Kirby::plugin('wizhou/kirby-coeur-de-fer', [
                     'gallery',
                     'list',
                     'quote',
-                    'table'
+                    'buttons'
                 ],
                 'settings' => [
                     'fields' => [
